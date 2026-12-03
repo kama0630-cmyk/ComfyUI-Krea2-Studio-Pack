@@ -4108,7 +4108,7 @@
       "title": "🌟 [Zone 5 Guide] Upscale Soft-Blend vs Sharp Detail",
       "properties": {},
       "widgets_values": [
-        "Zone 5 Full-Frame Tile Refiner & Quality Master (Bypassed by default):\n\n• Enable [Zone 5] in the Fast Groups Bypasser only when you want a 1.5x high-res upscale.\n• Tuning ZImageQualityMaster:\n  - Over-sharpened / harsh edges? Raise [soft_blend] to 0.35 - 0.55 to blend back smooth pre-refine tones.\n  - Want crisper fabric/skin bite? Lower [soft_blend] to 0.00 - 0.10 and raise [fabric_detail] to 0.08 - 0.15.\n  - Adjust [sensor_grain] (default 0.012) for organic DSLR film texture."
+        "Zone 5 Full-Frame Tile Refiner & Quality Master (Pre-enabled ON for crisp 1.5x sheets):\n\n• Enabled by default (along with #19 low-denoise 0.12 Face Detailer) for clean 1.5x character sheets.\n• Toggle [Zone 5] OFF in the Zone 3 Fast Groups Bypasser if you prefer faster 1.0x output.\n• Tuning ZImageQualityMaster:\n  - Over-sharpened / harsh edges? Raise [soft_blend] to 0.35 - 0.55 to blend back smooth pre-refine tones.\n  - Want crisper fabric/skin bite? Lower [soft_blend] to 0.00 - 0.10 and raise [fabric_detail] to 0.08 - 0.15.\n  - Adjust [sensor_grain] (default 0.012) for organic DSLR film texture."
       ],
       "color": "#432",
       "bgcolor": "#653"
