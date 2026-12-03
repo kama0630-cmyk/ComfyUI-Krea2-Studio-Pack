@@ -1,0 +1,5 @@
+numpy
+pillow
+mediapipe
+# Optional: required only if using BRIA RMBG 1.4 auto-cutout in Character Factory
+# onnxruntime
