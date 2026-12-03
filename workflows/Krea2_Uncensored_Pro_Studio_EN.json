@@ -897,7 +897,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "glowing lights, light streaks, light flare, cove lighting, ceiling spotlights, glowing bulbs, harsh shadows, exposed rafters, outdoor view, humans"
+        "blurriness, worst quality, low quality, normal quality, incorrect anatomy, deformed, distorted, disfigured, bad face, asymmetric eyes, bad hands, missing fingers, extra fingers, extra digits, watermark, signature, text"
       ]
     },
     {
@@ -4338,7 +4338,7 @@
       "title": "📚 [Recommended Optional Krea 2 LoRAs Guide]",
       "properties": {},
       "widgets_values": [
-        "Optional LoRAs & 3D Camera Stage Guide:\n\n• Power Lora Loader (Zone 1) ships empty with 0 missing-file errors. Add your favorite Krea 2 LoRAs:\n  - Verite_realism (candids / raw skin texture, 0.85-1.1)\n  - Detailer-KREA2 / RealismSlider-v1 / WeightSlider-KREA2_v2 / Afterlight_v1\n  - nsfw_helper_slider_loraholic / krea2_better_pussy_poses_v4.2.1 / DickTatorV1 / Meaty_Pussy / D33P_V2\n\n• 3D Camera Stage (RedNodeCameraStudio):\n  - Drag subjects and camera handles on the 3D stage to inject spatial camera framing automatically.\n  - If you install RedNode's 3 camera LoRAs (camera_height/orbit/back_krea2_rednode.safetensors),\n    enable Node 450 (Ctrl+B) and select them from the dropdowns."
+        "Recommended Optional Krea 2 LoRAs Guide:\n\n• Power Lora Loader (Zone 1) ships empty with 0 missing-file errors. Add your favorite Krea 2 LoRAs:\n  - Verite_realism (candids / raw skin texture, 0.85-1.1)\n  - Detailer-KREA2 / RealismSlider-v1 / WeightSlider-KREA2_v2 / Afterlight_v1\n  - nsfw_helper_slider_loraholic / krea2_better_pussy_poses_v4.2.1 / DickTatorV1 / Meaty_Pussy / D33P_V2"
       ],
       "color": "#2d2438",
       "bgcolor": "#1f1826"

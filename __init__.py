@@ -15,6 +15,12 @@ from .studio_controllers import (
     ZImageDetailDaemonPatcher,
     ZImageQualityMaster,
 )
+from .rednode_v2_patch import ensure_sageattention_safe_fallback
+
+try:
+    ensure_sageattention_safe_fallback()
+except Exception:
+    pass
 
 NODE_CLASS_MAPPINGS = {
     "Krea2CharacterReferenceEncode": Krea2CharacterReferenceEncode,
