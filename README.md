@@ -1,5 +1,9 @@
 # ComfyUI-Krea2-Studio-Pack
 
+![Multi-Character Reference Studio](assets/banner_multichar_studio.png)
+![Character Factory Studio](assets/banner_character_factory.png)
+![Uncensored Pro Studio](assets/banner_pro_studio.png)
+
 All-in-one ComfyUI custom nodes and full-featured English workflows for **Krea 2 (12B DiT + Qwen3-VL-4B)**:
 
 1. **Multi-Character Reference Studio** ([`workflows/Krea2_MultiChar_Reference_Studio_EN.json`](workflows/Krea2_MultiChar_Reference_Studio_EN.json))
@@ -27,7 +31,7 @@ Install these 6 public packs + this repository inside `ComfyUI/custom_nodes/`:
 
 | Custom Node Pack | Repository | Purpose |
 | :--- | :--- | :--- |
-| **ComfyUI-Krea2-Studio-Pack** *(this pack)* | `https://github.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack` | Multi-Char Reference, Character Factory, Gacha/Studio Controllers, V2 Runtime Patch |
+| **ComfyUI-Krea2-Studio-Pack** *(this pack)* | https://github.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack | Multi-Char Reference, Character Factory, Gacha/Studio Controllers, V2 Runtime Patch |
 | **ComfyUI-RedNodeStudio** | https://github.com/RedNodeAI/ComfyUI-RedNodeStudio | Core `Krea2IdentityEdit`, `Krea2Moodboard`, and 3D Camera Studio |
 | **rgthree-comfy** | https://github.com/rgthree/rgthree-comfy | `Power Lora Loader`, `Fast Groups Bypasser`, `Image Comparer` |
 | **ComfyUI-Impact-Pack** + **Impact-Subpack** | https://github.com/ltdrdata/ComfyUI-Impact-Pack & https://github.com/ltdrdata/ComfyUI-Impact-Subpack | `FaceDetailer`, `SAMLoader`, `UltralyticsDetectorProvider` |
