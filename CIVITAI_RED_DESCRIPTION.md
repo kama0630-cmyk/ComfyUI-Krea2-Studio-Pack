@@ -37,7 +37,7 @@ Every workflow uses the **4-Stage Gacha Master Switch** in Zone 3:
 ## Installation (Required Custom Nodes)
 Install our custom node pack from GitHub + the 6 standard ComfyUI Manager packs:
 
-1. **This Pack (Required)**: `https://github.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack`
+1. **This Pack (Required)**: https://github.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack
    - Includes `Krea2MultiCharacterReferenceEncode`, `Krea2CharacterFactoryEncode`, all 6 Studio/Gacha controllers, and a **non-destructive runtime V2 RoPE patch** for `ComfyUI-RedNodeStudio`.
 2. **ComfyUI-RedNodeStudio**: https://github.com/RedNodeAI/ComfyUI-RedNodeStudio
 3. **rgthree-comfy**: https://github.com/rgthree/rgthree-comfy
