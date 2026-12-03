@@ -50,7 +50,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "Krea2AttentionIdentityAssist": "Krea 2 Attention Identity Assist",
     "ZImageAIOController": "Krea 2 AIO Mode Switch (T2I / I2I / Inpaint)",
     "ZImageResolutionSelector": "Krea 2 Resolution Preset Selector",
-    "ZImageGachaMasterSwitch": "Krea 2 4-Stage Gacha Master Switch",
+    "ZImageGachaMasterSwitch": "Krea 2 4-Stage Preview & Polish Switch",
     "ZImageFinalSaveGate": "Krea 2 Smart Final Save Gate",
     "ZImageDetailDaemonPatcher": "Krea 2 Detail Daemon Patcher",
     "ZImageQualityMaster": "Krea 2 Quality Master Finisher",

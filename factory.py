@@ -86,7 +86,7 @@ BG_PRESETS = {
 }
 
 STYLE_PRESETS = {
-    "Photorealistic Studio Photo (KreaNoct Native)": "photorealistic raw studio photograph, authentic natural skin texture with fine pores, realistic fabric weave, sharp focus",
+    "Photorealistic Studio Photo (Krea 2 Native)": "photorealistic raw studio photograph, authentic natural skin texture with fine pores, realistic fabric weave, sharp focus",
     "Semi-Realistic Hybrid (Photo Face/Skin + 2.5D Clothing + Linework BG)": "hybrid semi-realistic digital illustration: photorealistic detailed human face and bare skin with realistic eyes and natural pores, semi-realistic 2.5D shaded clothing fabrics, clean simplified 2D linework background",
     "Custom (No Style Override)": "",
 }

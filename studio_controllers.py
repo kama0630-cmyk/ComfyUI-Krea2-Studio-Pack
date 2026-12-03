@@ -1,6 +1,6 @@
 """English Studio Controllers for Krea 2 & ComfyUI workflows.
 
-Provides fast 4-stage Gacha switching, lazy execution gating, 13-preset resolution
+Provides fast 4-stage Preview & Polish switching, lazy execution gating, 13-preset resolution
 selection, Detail Daemon sigma curve patching, and final soft-blend/grain finishing.
 """
 
@@ -120,10 +120,10 @@ class ZImageResolutionSelector:
 
 
 class ZImageGachaMasterSwitch:
-    """4-Stage Gacha & Selective Polish Master Switch:
-    - 1: Fast Roll -> Runs Stage 1 KSampler, caches image in RAM, blocks downstream detailers & save
-    - 2: Instant Save -> 0s skips Stage 1 & all detailers/upscale, saves cached Stage 1 image
-    - 3: Polish & Save -> 0s skips Stage 1, routes cached image through enabled detailers/upscaler
+    """4-Stage Fast Preview & Selective Polish Master Switch:
+    - 1: Fast Preview -> Runs Stage 1 KSampler, caches image in RAM, blocks downstream detailers & save
+    - 2: Instant Save -> 0s skips Stage 1 & all detailers/upscale, saves cached Stage 1 preview
+    - 3: Polish & Save -> 0s skips Stage 1, routes cached preview through enabled detailers/upscaler
     - 4: External Image -> 0s skips Stage 1, routes LoadImage through enabled detailers/upscaler
     """
 
@@ -135,11 +135,11 @@ class ZImageGachaMasterSwitch:
         return {
             "required": {
                 "mode": ([
-                    "1: [Gacha] Fast Roll (Skip Detailers & Save)",
-                    "2: [Instant Save] Save Last Gacha Directly (0s Skip)",
-                    "3: [Polish & Save] Run Enabled Detailers/Upscale on Last Gacha",
+                    "1: [Fast Preview] Draft Roll (Skip Detailers & Save)",
+                    "2: [Instant Save] Save Last Preview Directly (0s Skip)",
+                    "3: [Polish & Save] Run Enabled Detailers/Upscale on Last Preview",
                     "4: [External Image] Run Enabled Detailers/Upscale on LoadImage",
-                ], {"default": "1: [Gacha] Fast Roll (Skip Detailers & Save)"}),
+                ], {"default": "1: [Fast Preview] Draft Roll (Skip Detailers & Save)"}),
             },
             "optional": {
                 "live_gacha_image": ("IMAGE", {"lazy": True}),
@@ -170,43 +170,43 @@ class ZImageGachaMasterSwitch:
             ZImageGachaMasterSwitch._last_mode = 1
             if live_gacha_image is not None:
                 ZImageGachaMasterSwitch._cached_image = live_gacha_image
-                LOGGER.info("[Krea2 Gacha Switch] Stage 1 cached in RAM; downstream detailers/save blocked.")
+                LOGGER.info("[Krea2 Preview Switch] Stage 1 cached in RAM; downstream detailers/save blocked.")
                 return (ExecutionBlocker(None), live_gacha_image, ExecutionBlocker(None))
             if ZImageGachaMasterSwitch._cached_image is not None:
                 return (ExecutionBlocker(None), ZImageGachaMasterSwitch._cached_image, ExecutionBlocker(None))
-            raise ValueError("[Krea2 Gacha Switch] No Stage 1 gacha image received.")
+            raise ValueError("[Krea2 Preview Switch] No Stage 1 preview image received.")
 
         if m.startswith("2"):
             ZImageGachaMasterSwitch._last_mode = 2
             if ZImageGachaMasterSwitch._cached_image is not None:
-                LOGGER.info("[Krea2 Gacha Switch] Instant Save: 0s skipping Stage 1 and detailers.")
+                LOGGER.info("[Krea2 Preview Switch] Instant Save: 0s skipping Stage 1 and detailers.")
                 img = ZImageGachaMasterSwitch._cached_image
                 return (ExecutionBlocker(None), img, img)
             if live_gacha_image is not None:
                 ZImageGachaMasterSwitch._cached_image = live_gacha_image
                 return (ExecutionBlocker(None), live_gacha_image, live_gacha_image)
-            raise ValueError("[Krea2 Gacha Switch] Run mode '1: [Gacha] Fast Roll' at least once first.")
+            raise ValueError("[Krea2 Preview Switch] Run mode '1: [Fast Preview] Draft Roll' at least once first.")
 
         if m.startswith("4"):
             ZImageGachaMasterSwitch._last_mode = 4
             if external_file_image is not None:
-                LOGGER.info("[Krea2 Gacha Switch] External Image: 0s skipping Stage 1; routing to detailers.")
+                LOGGER.info("[Krea2 Preview Switch] External Image: 0s skipping Stage 1; routing to detailers.")
                 return (external_file_image, external_file_image, external_file_image)
-            raise ValueError("[Krea2 Gacha Switch] Select an image in the External LoadImage node first.")
+            raise ValueError("[Krea2 Preview Switch] Select an image in the External LoadImage node first.")
 
         ZImageGachaMasterSwitch._last_mode = 3
         if ZImageGachaMasterSwitch._cached_image is not None:
-            LOGGER.info("[Krea2 Gacha Switch] Polish & Save: 0s skipping Stage 1; routing cached image to detailers.")
+            LOGGER.info("[Krea2 Preview Switch] Polish & Save: 0s skipping Stage 1; routing cached preview to detailers.")
             img = ZImageGachaMasterSwitch._cached_image
             return (img, img, img)
         if live_gacha_image is not None:
             ZImageGachaMasterSwitch._cached_image = live_gacha_image
             return (live_gacha_image, live_gacha_image, live_gacha_image)
-        raise ValueError("[Krea2 Gacha Switch] Run mode '1: [Gacha] Fast Roll' at least once first.")
+        raise ValueError("[Krea2 Preview Switch] Run mode '1: [Fast Preview] Draft Roll' at least once first.")
 
 
 class ZImageFinalSaveGate:
-    """Routes final output to SaveImage and A/B Comparer depending on active Gacha mode."""
+    """Routes final output to SaveImage and A/B Comparer depending on active Preview & Polish mode."""
 
     @classmethod
     def INPUT_TYPES(cls):
