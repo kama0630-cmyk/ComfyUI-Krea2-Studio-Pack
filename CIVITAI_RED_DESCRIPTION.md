@@ -13,6 +13,8 @@ This pack includes **3 complete production workflows** sharing one unified studi
    - **Auto Headless Garment Prep**: When both `face_N` and `char_N` are connected, original faces in the garment reference are automatically erased so they never bleed into the scene.
    - **Inline Aliases & DNA Anchors**: Write `[1=Claire], [2=Ken], [bg=Cafe]` or `[1_dna=26-year-old woman with honey-blonde hair]` directly in `action_prompt`.
 
+![Multi-Character Face & Outfit Separation Proof](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack/main/assets/showcase_1_multichar_proof.png)
+
 2. **`Krea2_Character_Factory_Studio_EN.json`** — **4-Mode Character Sheet & Wardrobe Factory**
    - **Mode 1 (Pure T2I)**: Bypass Slot 1 & Slot 3 to generate new characters with Identity/Outfit LoRAs automatically OFF.
    - **Mode 2 (V2 Face Lock)**: Connect `face_ref_1` (+ optional `face_ref_2`). Uses auto face crop + optional BRIA RMBG cutout + symmetric `above` RoPE placement so close-up portraits restage cleanly into full-body poses or 3-view turnaround sheets.
@@ -20,8 +22,12 @@ This pack includes **3 complete production workflows** sharing one unified studi
    - **Mode 4 (Face Lock + Outfit Transfer)**: Connect both! Choose **RedNode Moodboard Fusion** (recommended, zero LoRA collision) or **Dual-LoRA** (auto-capped at `0.65` with `isolate_refs=True`).
    - **Auto-Sync Resolution**: Changing `framing_preset` automatically updates `ZImageResolutionSelector`!
 
+![Character Factory 4-Mode Proof](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack/main/assets/showcase_2_factory_proof.png)
+
 3. **`Krea2_Uncensored_Pro_Studio_EN.json`** — **Fast T2I / I2I / Inpaint Studio**
    - Clean 1-click switching between T2I, I2I, and Mask Inpaint + 5-part `FaceDetailer` + 1.5x Tile Refiner.
+
+![4-Stage Fast Preview & Polish Before/After Proof](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack/main/assets/showcase_3_pro_ab_proof.png)
 
 ---
 
@@ -38,6 +44,8 @@ Every workflow uses the **4-Stage Preview & Polish Switch** in Zone 3:
 - **Multi-Ethnicity & Outfit Fidelity**: Works cleanly across diverse ethnicities, hairstyles, and garments. Pair clear front/3/4 face portraits with full unobstructed outfit photos (`keep_clothing=True` in Multi-Char when using garment slots).
 - **Face Reference Quality**: Avoid sunglasses, extreme side profiles, heavy cast shadows, or tiny low-res faces in crowded photos — those can fail auto face-cropping or reduce likeness.
 - **Prompt Flexibility**: Keep `face_boost` around `1.8 - 2.4` so Identity V2 holds facial likeness without stiffening full-body motion, seating, or camera angles. Keep Face/Eye `FaceDetailer` denoise low (`0.12 - 0.18`) to preserve original facial features.
+
+![Multi-Ethnicity Reference Tips & Compatibility Guide](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack/main/assets/showcase_4_ref_tips_guide.png)
 
 ---
 

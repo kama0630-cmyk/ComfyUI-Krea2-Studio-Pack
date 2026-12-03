@@ -10,6 +10,9 @@ All-in-one ComfyUI custom nodes and full-featured English workflows for **Krea 2
    - Up to **4 characters** with **separated Face Headshot (`face_1..4`) and Garment (`char_1..4`) slots** (auto face-erasure on garment references) + **Background reference (`Slot 5`)**.
    - Automatic **Identity Edit V2 pixel-space locking** for 1-2 characters + **RedNode Moodboard** outfit/background fusion, and automatic **Qwen3-VL multi-slot encoding** for 3-4 characters.
    - Inline alias & DNA binding (`[1=Claire]`, `[bg=Cafe]`, `[1_dna=...]`) + headshot-grounded `detailer_positive` output.
+
+![Multi-Character Face & Outfit Separation Proof](assets/showcase_1_multichar_proof.png)
+
 2. **Character Factory Studio** ([`workflows/Krea2_Character_Factory_Studio_EN.json`](workflows/Krea2_Character_Factory_Studio_EN.json))
    - **4 Automatic Modes** in one node (`Krea2CharacterFactoryEncode`):
      - **Mode 1 (Pure T2I)**: New character creation with Identity/Outfit LoRAs automatically disabled.
@@ -17,10 +20,24 @@ All-in-one ComfyUI custom nodes and full-featured English workflows for **Krea 2
      - **Mode 3 (Outfit Transfer Only)**: Direct garment transfer onto a new character.
      - **Mode 4 (Face Lock + Outfit Transfer)**: Choose between **Moodboard Fusion** (zero LoRA collision) or **Dual-LoRA** (auto-capped at `0.65` with `isolate_refs=True`).
    - Built-in framing-to-resolution JS auto-sync (`web/krea2_factory_autosync.js`).
+
+![Character Factory 4-Mode Proof](assets/showcase_2_factory_proof.png)
+
 3. **Uncensored Pro Studio** ([`workflows/Krea2_Uncensored_Pro_Studio_EN.json`](workflows/Krea2_Uncensored_Pro_Studio_EN.json))
    - Streamlined T2I / I2I / Inpaint studio with 4-Stage Fast Preview & Polish Switch, 5-part `FaceDetailer` hub, `Detail Daemon Patcher`, and `Quality Master Finisher`.
 
+![4-Stage Fast Preview & Polish Before/After Proof](assets/showcase_3_pro_ab_proof.png)
+
 Includes a **non-destructive runtime V2 RoPE placement patch** (`rednode_v2_patch.py`) and an automatic `SageAttention` fallback (`ensure_sageattention_safe_fallback()`) so upstream packs work out of the box without manual file edits.
+
+---
+
+## Reference Tips & Likeness Best Practices
+- **Multi-Ethnicity & Outfit Fidelity**: Works cleanly across diverse ethnicities, hairstyles, and garments. Pair clear front/3/4 face portraits with full unobstructed outfit photos (`keep_clothing=True` in Multi-Char when using garment slots).
+- **Face Reference Quality**: Avoid sunglasses, extreme side profiles, heavy cast shadows, or tiny low-res faces in crowded photos — those can fail auto face-cropping or reduce likeness.
+- **Prompt Flexibility**: Keep `face_boost` around `1.8 - 2.4` so Identity V2 holds facial likeness without stiffening full-body motion, seating, or camera angles. Keep Face/Eye `FaceDetailer` denoise low (`0.12 - 0.18`) to preserve original facial features.
+
+![Multi-Ethnicity Reference Tips & Compatibility Guide](assets/showcase_4_ref_tips_guide.png)
 
 ---
 
