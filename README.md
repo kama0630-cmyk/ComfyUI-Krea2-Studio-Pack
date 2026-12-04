@@ -4,7 +4,7 @@
 ![Character Factory Studio](assets/banner_character_factory.png)
 ![Uncensored Pro Studio](assets/banner_pro_studio.png)
 
-All-in-one ComfyUI custom nodes and full-featured English workflows for **Krea 2 (12B DiT + Qwen3-VL-4B)**, compatible with any **12GB+ VRAM GPU** (quantized **INT8** models on 12GB cards, or full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+** GPUs):
+All-in-one ComfyUI custom nodes and production-ready workflows for **Krea 2 (12B DiT + Qwen3-VL-4B)**, compatible with any **12GB+ VRAM GPU** (quantized **INT8** models on 12GB cards, or full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+** GPUs):
 
 1. **Multi-Character Reference Studio** ([`workflows/Krea2_MultiChar_Reference_Studio_EN.json`](workflows/Krea2_MultiChar_Reference_Studio_EN.json))
    - Up to **4 characters** with **separated Face Headshot (`face_1..4`) and Garment (`char_1..4`) slots** (auto face-erasure on garment references) + **Background reference (`Slot 5`)**.
