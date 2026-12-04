@@ -1,7 +1,7 @@
 [project]
 name = "krea2-studio-pack"
 description = "All-in-one ComfyUI custom nodes and workflows for Krea 2: Multi-Character Reference (Face/Outfit separation + Identity Edit V2), 4-Mode Character Factory, and 4-Stage Fast Preview & Polish Studio Controllers."
-version = "1.0.4"
+version = "1.0.5"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = [
