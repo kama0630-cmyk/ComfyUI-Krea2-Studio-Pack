@@ -20,9 +20,9 @@ _CV_CASCADE = None
 _YOLO_DET = None
 _YOLO_FAILED = False
 
-_MP_MODEL_URLS = (
-    "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite",
-    "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+_MP_MODEL_FILENAMES = (
+    "blaze_face_full_range.tflite",
+    "blaze_face_short_range.tflite",
 )
 
 
@@ -75,21 +75,15 @@ def _resolve_yolo_face_model() -> str | None:
 
 
 def _mp_model_path() -> str | None:
+    """Locate a pre-installed local MediaPipe BlazeFace .tflite model (100% offline)."""
     from pathlib import Path
     dest_dir = Path(__file__).resolve().parent / "models"
-    dest_dir.mkdir(exist_ok=True)
-    for url in _MP_MODEL_URLS:
-        dest = dest_dir / url.rsplit("/", 1)[-1]
+    if not dest_dir.is_dir():
+        return None
+    for filename in _MP_MODEL_FILENAMES:
+        dest = dest_dir / filename
         if dest.is_file() and dest.stat().st_size > 1000:
             return str(dest)
-        try:
-            import urllib.request
-            LOGGER.info("Krea2 downloading MediaPipe face model -> %s", dest)
-            urllib.request.urlretrieve(url, dest)
-            if dest.is_file() and dest.stat().st_size > 1000:
-                return str(dest)
-        except Exception as exc:
-            LOGGER.warning("Krea2 MediaPipe model download failed: %s", exc)
     return None
 
 
