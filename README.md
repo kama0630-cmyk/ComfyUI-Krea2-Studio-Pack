@@ -95,9 +95,11 @@ Zone 1's `Power Lora Loader` ships **empty** so every workflow loads with **zero
 ---
 
 ## 3. Quick Start: 4-Stage Fast Preview & Polish
+> **Zero-Error First Run:** All optional loaders (`SAMLoader` in `Zone 4-0`, 5 YOLO detectors inside `Zone 4-1..4-5`, `Zone 5` upscaler, and `SageAttention`) are **bypassed by default** so first-time runs work immediately with just a Krea 2 model, `qwen3vl_4b`, and `qwen_image_vae`. Toggle any `Zone 4-0..4-5` or `Zone 5` switch in `Fast Groups Bypasser` to turn on a detailer/upscaler together with its loader in 1 click.
+
 1. Keep **Stage 1 Switch** on `1: [Fast Preview] Draft Roll (Skip Detailers & Save)` and queue repeatedly to preview fast drafts cached in RAM.
 2. Like what you see? Switch to `2: [Instant Save]` and queue once — it skips Stage 1 and all detailers in `0.00s` and saves immediately.
-3. Want to polish eyes, hands, face, feet, or upscale? Enable only the needed `Zone 4-1 .. 4-5` (or `Zone 5` 1.5x upscale) toggles in `Fast Groups Bypasser`, switch to `3: [Polish & Save]`, and queue.
+3. Want to polish eyes, hands, face, feet, or upscale? Enable only the needed `Zone 4-0 .. 4-5` (or `Zone 5` 1.5x upscale) toggles in `Fast Groups Bypasser`, switch to `3: [Polish & Save]`, and queue.
 4. To refine an external image, load it in Zone 2 `LoadImage` and switch to `4: [External Image]`.
 
 ---
