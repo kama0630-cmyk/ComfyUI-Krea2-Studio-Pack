@@ -11,8 +11,6 @@ from __future__ import annotations
 
 import json
 import re
-import urllib.parse
-import urllib.request
 
 import torch
 
@@ -449,22 +447,8 @@ _SLOT_DEFINITIONS = [
 
 
 def _gtx_translate_ko_to_en(text: str) -> str:
-    """Optional Korean -> English fallback translation when non-ASCII Hangul input is passed."""
-    if not text or not _HANGUL_RE.search(text):
-        return text
-    try:
-        url = (
-            "https://translate.googleapis.com/translate_a/single"
-            "?client=gtx&sl=ko&tl=en&dt=t&q=" + urllib.parse.quote(text)
-        )
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=3.5) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        translated = "".join(seg[0] for seg in (data[0] or []) if seg and seg[0])
-        return translated.strip() or text
-    except Exception as exc:
-        print(f"[Krea2MultiCharacter] Translation fallback (kept original): {exc}", flush=True)
-        return text
+    """Offline passthrough (public release performs zero outbound network calls)."""
+    return text
 
 
 def _extract_inline_aliases(text: str):
