@@ -1,6 +1,6 @@
 # Krea 2 All-in-One Character & Multi-Character Studio Pack (V2 Face Lock + Outfit Transfer + 3D Camera + 4-Stage Fast Preview & Polish)
 
-> **Production-Ready All-in-One Studio** — Works on any **12GB+ VRAM GPU**: run quantized **INT8** Krea 2 models on 12GB cards, or full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+** GPUs. Zero personal paths, zero missing-file errors, and auto `SageAttention` compatibility fallback.
+> **v1.0.5 Release — Production-Ready All-in-One Studio** — Works on any **12GB+ VRAM GPU**: run quantized **INT8** Krea 2 models on 12GB cards, or full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+** GPUs. Zero personal paths, zero missing-file errors (`Zone 2-B` & all optional loaders ship bypassed by default), and auto `SageAttention` compatibility fallback.
 
 This pack includes **3 complete production workflows** sharing one unified studio architecture:
 
@@ -25,18 +25,27 @@ This pack includes **3 complete production workflows** sharing one unified studi
 ![Character Factory 4-Mode Proof](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack/main/assets/showcase_2_factory_proof.png)
 
 3. **`Krea2_Uncensored_Pro_Studio_EN.json`** — **Fast T2I / I2I / Inpaint Studio**
-   - Clean 1-click switching between T2I, I2I, and Mask Inpaint + 5-part `FaceDetailer` + 1.5x Tile Refiner.
+   - Clean 1-click switching between T2I, I2I, and Mask Inpaint + 5-part `FaceDetailer` + 1.5x Tile Refiner. `Zone 2-B` (`LoadImage` + `VAEEncode` + `VAEEncodeForInpaint`) ships **bypassed by default** so Pure T2I runs with zero errors even without `example.png`.
 
 ![4-Stage Fast Preview & Polish Before/After Proof](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack/main/assets/showcase_3_pro_ab_proof.png)
 
 ---
 
-## 4-Stage Fast Preview & Polish Pipeline
-Every workflow uses the **4-Stage Preview & Polish Switch** in Zone 3:
-1. **`1: [Fast Preview] Draft Roll`** — Generates fast 8-step Stage 1 previews cached in RAM while blocking downstream detailers & disk saving.
-2. **`2: [Instant Save]`** — Saves your cached Stage 1 preview in `0.00s` without re-running KSampler or detailers.
-3. **`3: [Polish & Save]`** — `0.00s` skips Stage 1 and runs **only** the `Zone 4-1..4-5` detailers (Face / Eyes / Hands / Feet / Intimate) or `Zone 5` 1.5x Upscale you toggled ON.
-4. **`4: [External Image]`** — Runs your enabled detailers/upscaler on any external image loaded in Zone 2 `LoadImage`.
+## Recommended Starting Path (New to Krea 2?)
+1. **Start with `Uncensored Pro Studio`**: Verify base T2I generation, `Fast Preview`, and selective detailers first.
+2. **Move to `Character Factory Studio`**: Load 1 headshot (`Slot 1`) and/or 1 outfit photo (`Slot 3`) to lock a single character across poses and outfits.
+3. **Scale up to `Multi-Char Reference Studio`**: Direct 2–4 characters with separated face/garment slots and background references (`Face 1` ships bypassed by default — unbypass with `Ctrl+B` after loading a portrait).
+
+---
+
+## Step A (WHICH) vs. Step B (WHEN) — 4-Stage Fast Preview & Polish
+Every workflow uses two clean switch panels in Zone 3:
+* **Step A · `WHICH` Tools (`Fast Groups Bypasser`)**: Toggle `Zone 2-B` (External Image / I2I / Inpaint), `Zone 4-0..4-5` (SAM / Face / Eyes / Hands / Feet / Intimate Detailers), or `Zone 5` (1.5x Upscale) ON together with their loaders in 1 click. All optional loaders start bypassed.
+* **Step B · `WHEN` to Run (`4-Stage Preview & Polish Switch`)**:
+  1. **`1: [Fast Preview] Draft Roll`** — Generates fast 8-step Stage 1 previews cached in RAM while blocking downstream detailers & disk saving.
+  2. **`2: [Instant Save]`** — Saves your cached Stage 1 preview in `0.00s` without re-running KSampler or detailers.
+  3. **`3: [Polish & Save]`** — `0.00s` skips Stage 1 and runs **only** the `Zone 4-0..4-5` detailers or `Zone 5` 1.5x Upscale you equipped in Step A.
+  4. **`4: [External Image]`** — Toggle `Zone 2-B` **ON** in Step A, load an external image in `LoadImage`, equip desired detailers, and run.
 
 ---
 
@@ -49,11 +58,16 @@ Every workflow uses the **4-Stage Preview & Polish Switch** in Zone 3:
 
 ---
 
-## Installation (Required Custom Nodes)
-Install our custom node pack from GitHub + the 6 standard ComfyUI Manager packs:
+## Installation
 
+### Option 1 — ComfyUI-Manager / Comfy Registry (1-Click, Recommended)
+- **ComfyUI-Manager**: Search for **`Krea 2 Studio Pack`** (or click **`Install Missing Custom Nodes`** after dropping any workflow JSON onto ComfyUI).
+- **Comfy CLI**: `comfy node install krea2-studio-pack`
+
+### Option 2 — GitHub + Community Node Packs
+Install our custom node pack from GitHub + the 6 standard ComfyUI Manager packs:
 1. **This Pack (Required)**: https://github.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack
-   - Includes `Krea2MultiCharacterReferenceEncode`, `Krea2CharacterFactoryEncode`, all 6 Studio Controllers, and a **non-destructive runtime V2 RoPE patch** for `ComfyUI-RedNodeStudio`.
+   - Includes `Krea2MultiCharacterReferenceEncode`, `Krea2CharacterFactoryEncode`, all Studio Controllers, and a **non-destructive runtime V2 RoPE patch** for `ComfyUI-RedNodeStudio`.
 2. **ComfyUI-RedNodeStudio**: https://github.com/RedNodeAI/ComfyUI-RedNodeStudio
 3. **rgthree-comfy**: https://github.com/rgthree/rgthree-comfy
 4. **ComfyUI-Impact-Pack** + **ComfyUI-Impact-Subpack**: https://github.com/ltdrdata/ComfyUI-Impact-Pack
