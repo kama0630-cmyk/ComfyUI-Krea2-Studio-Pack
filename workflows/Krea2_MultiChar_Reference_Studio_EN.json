@@ -70,7 +70,7 @@
       ],
       "flags": {},
       "order": 35,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model",
@@ -493,8 +493,8 @@
       "id": 31,
       "type": "SAMLoader",
       "pos": [
-        67.63525000000008,
-        13.557960000000005
+        2670,
+        -195
       ],
       "size": [
         453.7570861816406,
@@ -502,7 +502,7 @@
       ],
       "flags": {},
       "order": 3,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model_name",
@@ -550,8 +550,8 @@
       "id": 6,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        67.63525000000008,
-        153.55795999999998
+        2660,
+        15
       ],
       "size": [
         390,
@@ -559,7 +559,7 @@
       ],
       "flags": {},
       "order": 4,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model_name",
@@ -599,8 +599,8 @@
       "id": 7,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        67.63525000000008,
-        288.5579600000001
+        3250,
+        15
       ],
       "size": [
         390,
@@ -608,7 +608,7 @@
       ],
       "flags": {},
       "order": 5,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model_name",
@@ -648,8 +648,8 @@
       "id": 8,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        67.63525000000008,
-        423.5579600000001
+        3848.4194519041016,
+        15
       ],
       "size": [
         390,
@@ -657,7 +657,7 @@
       ],
       "flags": {},
       "order": 6,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model_name",
@@ -697,8 +697,8 @@
       "id": 32,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        67.63525000000008,
-        558.5579600000001
+        4430,
+        15
       ],
       "size": [
         390,
@@ -706,7 +706,7 @@
       ],
       "flags": {},
       "order": 7,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model_name",
@@ -746,8 +746,8 @@
       "id": 33,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        67.63525000000008,
-        693.5579600000001
+        5020,
+        15
       ],
       "size": [
         390,
@@ -755,7 +755,7 @@
       ],
       "flags": {},
       "order": 8,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model_name",
@@ -1264,7 +1264,7 @@
           "links": []
         }
       ],
-      "title": "🎚️ [Pinpoint Detailer & Upscale Switches] (Enable only Zone 4-1..4-5 / Zone 5 needed)",
+      "title": "🎚️ [Pinpoint Detailer & Upscale Switches] (Enable Zone 4-0..4-5 / Zone 5 as needed)",
       "properties": {
         "matchColors": "",
         "matchTitle": "Zone 4-|Zone 5",
@@ -1482,7 +1482,7 @@
       ],
       "flags": {},
       "order": 49,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "anything",
@@ -1512,7 +1512,7 @@
       "type": "FaceDetailer",
       "pos": [
         2660,
-        40
+        130
       ],
       "size": [
         532.6541809082031,
@@ -1894,8 +1894,8 @@
       "id": 20,
       "type": "FaceDetailer",
       "pos": [
-        3226.425534668515,
-        40
+        3250,
+        130
       ],
       "size": [
         564.5312255859375,
@@ -2278,7 +2278,7 @@
       "type": "FaceDetailer",
       "pos": [
         3848.4194519041016,
-        40
+        130
       ],
       "size": [
         500,
@@ -2661,7 +2661,7 @@
       "type": "FaceDetailer",
       "pos": [
         4430,
-        40
+        130
       ],
       "size": [
         500,
@@ -3044,7 +3044,7 @@
       "type": "FaceDetailer",
       "pos": [
         5020,
-        40
+        130
       ],
       "size": [
         500,
@@ -6062,7 +6062,7 @@
   "groups": [
     {
       "id": 1,
-      "title": "👑 [Zone 1] Krea 2 Foundation & 5-Part Detector Hub",
+      "title": "👑 [Zone 1] Krea 2 Foundation & LoRA Stack",
       "bounding": [
         -412.3647499999996,
         -76.44204000000002,
@@ -6097,13 +6097,26 @@
       "flags": {}
     },
     {
+      "id": 12,
+      "title": "🛡️ [Zone 4-0] SAM Masking (Optional - Enable for Detailer Precision)",
+      "bounding": [
+        2630,
+        -270,
+        560,
+        180
+      ],
+      "color": "#3b4d61",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
       "id": 4,
       "title": "👤 [Zone 4-1] Face Contour & Skin Detailer (Face)",
       "bounding": [
         2630,
         -70,
         560,
-        1320
+        1410
       ],
       "color": "#4b3832",
       "flags": {}
@@ -6115,7 +6128,7 @@
         3220,
         -70,
         581.8905749506653,
-        1323.3677807616407
+        1410
       ],
       "color": "#3b5998",
       "flags": {}
@@ -6127,7 +6140,7 @@
         3818.4194519041016,
         -70,
         560,
-        1320
+        1410
       ],
       "color": "#3d5a45",
       "flags": {}
@@ -6139,7 +6152,7 @@
         4400,
         -70,
         560,
-        1320
+        1410
       ],
       "color": "#5c4a38",
       "flags": {}
@@ -6151,7 +6164,7 @@
         4990,
         -70,
         560,
-        1320
+        1410
       ],
       "color": "#6b2d5c",
       "flags": {}
