@@ -1,0 +1,5 @@
+assets/
+CIVITAI_RED_DESCRIPTION.md
+__pycache__/
+*.pyc
+.git/

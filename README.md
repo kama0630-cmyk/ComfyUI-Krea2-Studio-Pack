@@ -43,7 +43,14 @@ Includes a **non-destructive runtime V2 RoPE placement patch** (`rednode_v2_patc
 
 ## 1. Installation
 
-### Step 1 — Install Required Custom Nodes (via ComfyUI Manager or `git clone`)
+### Option 1 — ComfyUI-Manager / Comfy Registry (1-Click, Recommended)
+* **ComfyUI-Manager**: Search for **`Krea 2 Studio Pack`** (or click **`Install Missing Custom Nodes`** after dropping any workflow JSON onto ComfyUI).
+* **Comfy CLI**:
+  ```bash
+  comfy node install krea2-studio-pack
+  ```
+
+### Option 2 — Manual `git clone` (Step 1)
 Install these 6 public packs + this repository inside `ComfyUI/custom_nodes/`:
 
 | Custom Node Pack | Repository | Purpose |
