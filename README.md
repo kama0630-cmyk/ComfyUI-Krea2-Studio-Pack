@@ -95,12 +95,20 @@ Zone 1's `Power Lora Loader` ships **empty** so every workflow loads with **zero
 ---
 
 ## 3. Quick Start: 4-Stage Fast Preview & Polish
-> **Zero-Error First Run:** All optional loaders (`SAMLoader` in `Zone 4-0`, 5 YOLO detectors inside `Zone 4-1..4-5`, `Zone 5` upscaler, and `SageAttention`) are **bypassed by default** so first-time runs work immediately with just a Krea 2 model, `qwen3vl_4b`, and `qwen_image_vae`. Toggle any `Zone 4-0..4-5` or `Zone 5` switch in `Fast Groups Bypasser` to turn on a detailer/upscaler together with its loader in 1 click.
 
-1. Keep **Stage 1 Switch** on `1: [Fast Preview] Draft Roll (Skip Detailers & Save)` and queue repeatedly to preview fast drafts cached in RAM.
-2. Like what you see? Switch to `2: [Instant Save]` and queue once — it skips Stage 1 and all detailers in `0.00s` and saves immediately.
-3. Want to polish eyes, hands, face, feet, or upscale? Enable only the needed `Zone 4-0 .. 4-5` (or `Zone 5` 1.5x upscale) toggles in `Fast Groups Bypasser`, switch to `3: [Polish & Save]`, and queue.
-4. To refine an external image, load it in Zone 2 `LoadImage` and switch to `4: [External Image]`.
+### Recommended Starting Path (New to Krea 2?)
+1. **Start with `Uncensored Pro Studio`**: Verify base T2I generation, `Fast Preview`, and selective detailers first.
+2. **Move to `Character Factory Studio`**: Load 1 headshot (Slot 1) and/or 1 outfit photo (Slot 3) to lock a single character across poses and outfits.
+3. **Scale up to `Multi-Char Reference Studio`**: Direct 2–4 characters with separated face/garment slots and background references.
+
+### Zero-Error First Run & How the Two Switches Work (**WHICH vs. WHEN**)
+* **Pure T2I Without Placeholder Images**: `Zone 2-B` (`LoadImage` + `VAEEncode` + `VAEEncodeForInpaint`) — and `Face 1` in Multi-Char — are **bypassed by default**, so pure T2I runs cleanly with **zero missing-file errors** even if `ComfyUI/input/example.png` does not exist. Toggle `Zone 2-B` ON in Step A's switch panel when using I2I, Inpaint, or Mode 4 (or `Ctrl+B` on `Face 1` after loading a portrait).
+* **Step A (`Fast Groups Bypasser`) = *WHICH* Tools to Equip**: Toggle `Zone 2-B` (External Image), `Zone 4-0..4-5` (Detailers), or `Zone 5` (1.5x Upscale) ON together with their loaders in 1 click. All optional loaders start bypassed.
+* **Step B (`4-Stage Preview & Polish Switch`) = *WHEN* to Run Them**:
+  1. Keep **Step B Switch** on `1: [Fast Preview] Draft Roll` and queue repeatedly to preview fast drafts cached in RAM.
+  2. Like what you see? Switch to `2: [Instant Save]` and queue once — it skips Stage 1 and all detailers in `0.00s` and saves immediately.
+  3. Want to polish eyes, hands, face, feet, or upscale? Equip only the needed `Zone 4-0 .. 4-5` / `Zone 5` tools in **Step A**, switch **Step B** to `3: [Polish & Save]`, and queue.
+  4. To refine an external image, toggle `Zone 2-B` **ON** in **Step A**, load an image in `LoadImage`, equip any detailers, and switch **Step B** to `4: [External Image]`.
 
 ---
 

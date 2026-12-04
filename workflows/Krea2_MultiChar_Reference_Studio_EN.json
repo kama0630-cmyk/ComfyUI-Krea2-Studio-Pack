@@ -940,7 +940,7 @@
       ],
       "flags": {},
       "order": 10,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "image",
@@ -980,7 +980,7 @@
           ]
         }
       ],
-      "title": "👤 [Face 1] Char 1 Headshot (V2 Pixel Lock)",
+      "title": "👤 [Face 1] Char 1 Headshot (Ctrl+B ON after loading photo · V2 Lock)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
@@ -1004,7 +1004,7 @@
       ],
       "flags": {},
       "order": 37,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "pixels",
@@ -1047,7 +1047,7 @@
       ],
       "flags": {},
       "order": 38,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "pixels",
@@ -1234,7 +1234,7 @@
           ]
         }
       ],
-      "title": "👑 [4-Stage Preview & Polish Switch] (1:Preview / 2:Save / 3:Polish / 4:External)",
+      "title": "👑 [Step B · WHEN to Run] 1:Preview / 2:Save As-Is / 3:Polish Equipped / 4:External",
       "properties": {
         "Node name for S&R": "ZImageGachaMasterSwitch"
       },
@@ -1251,7 +1251,7 @@
       ],
       "size": [
         580.5698323835808,
-        209.41465674814026
+        240
       ],
       "flags": {},
       "order": 11,
@@ -1264,10 +1264,10 @@
           "links": []
         }
       ],
-      "title": "🎚️ [Pinpoint Detailer & Upscale Switches] (Enable Zone 4-0..4-5 / Zone 5 as needed)",
+      "title": "🎚️ [Step A · WHICH Tools] Enable Zone 2-B (I2I) / Zone 4 (Detailers) / Zone 5 (Upscale)",
       "properties": {
         "matchColors": "",
-        "matchTitle": "Zone 4-|Zone 5",
+        "matchTitle": "Zone 2-B|Zone 4-|Zone 5",
         "showNav": true,
         "showAllGraphs": true,
         "sort": "position",
@@ -4053,11 +4053,11 @@
       "type": "Note",
       "pos": [
         1962.3198850584483,
-        -404.3701963584839
+        -460
       ],
       "size": [
         580,
-        310
+        360
       ],
       "flags": {},
       "order": 15,
@@ -4067,7 +4067,7 @@
       "title": "📖 [Multi-Character & Background Studio Guide]",
       "properties": {},
       "widgets_values": [
-        "How to Use Multi-Character Face/Outfit Separation + V2 Lock:\n\n1) Connect Reference Images (use Ctrl+B to bypass unused LoadImage nodes):\n   - face_1..4: Dedicated headshot portraits for facial identity.\n   - char_1..4: Dedicated outfit/garment references (original face is auto-erased when face_N is wired).\n   - Slot 5 (background): Optional environment/room photo.\n\n2) Automatic Engine Selection:\n   - 1-2 Characters: Uses Identity Edit V2 pixel-space locking + Moodboard outfit/background fusion.\n   - 3-4 Characters: Automatically switches to Qwen3-VL multi-slot encoding.\n\n3) Inline Aliases in action_prompt:\n   - Define names like [1=Elena], [2=Marcus], [bg=Cafe] and refer to them naturally in text.\n   - Optional DNA anchor: [1_dna=tall woman with silver hair] grounds first mention in 3-4 char mode."
+        "How to Use Multi-Character Face/Outfit Separation + V2 Lock:\n\n1) Connect Reference Images (use Ctrl+B to bypass unused LoadImage nodes):\n   - face_1..4: Dedicated headshot portraits for facial identity.\n   - char_1..4: Dedicated outfit/garment references (original face is auto-erased when face_N is wired).\n   - Slot 5 (background): Optional environment/room photo.\n\n2) Automatic Engine Selection:\n   - 1-2 Characters: Uses Identity Edit V2 pixel-space locking + Moodboard outfit/background fusion.\n   - 3-4 Characters: Automatically switches to Qwen3-VL multi-slot encoding.\n\n3) Inline Aliases in action_prompt:\n   - Define names like [1=Elena], [2=Marcus], [bg=Cafe] and refer to them naturally in text.\n   - Optional DNA anchor: [1_dna=tall woman with silver hair] grounds first mention in 3-4 char mode.\n\n4) Step A (WHICH) vs. Step B (WHEN) + Zero-Error Pure T2I:\n   - Face 1 & Zone 2-B are bypassed by default so pure T2I runs cleanly without a placeholder image. Load a photo and toggle Ctrl+B (or Zone 2-B in Step A) ON when needed.\n   - Step A = WHICH tools to equip (Zone 2-B I2I, Zone 4 Detailers, Zone 5 Upscale); Step B = WHEN to run them (1:Preview / 2:Save As-Is / 3:Polish Equipped / 4:External)."
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -6203,6 +6203,19 @@
         430
       ],
       "color": "#1e293b",
+      "flags": {}
+    },
+    {
+      "id": 13,
+      "title": "🖼️ [Zone 2-B] I2I / Inpaint Encoders (Optional)",
+      "bounding": [
+        659.3,
+        1451.6,
+        689.7,
+        152.0
+      ],
+      "color": "#3f586b",
+      "font_size": 20,
       "flags": {}
     }
   ],

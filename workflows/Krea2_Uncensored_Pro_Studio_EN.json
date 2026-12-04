@@ -994,7 +994,7 @@
       ],
       "flags": {},
       "order": 10,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "image",
@@ -1057,7 +1057,7 @@
       ],
       "flags": {},
       "order": 28,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "pixels",
@@ -1100,7 +1100,7 @@
       ],
       "flags": {},
       "order": 29,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "pixels",
@@ -1286,7 +1286,7 @@
           ]
         }
       ],
-      "title": "👑 [4-Stage Preview & Polish Switch] (1:Preview / 2:Save / 3:Polish / 4:External)",
+      "title": "👑 [Step B · WHEN to Run] 1:Preview / 2:Save As-Is / 3:Polish Equipped / 4:External",
       "properties": {
         "Node name for S&R": "ZImageGachaMasterSwitch"
       },
@@ -1303,7 +1303,7 @@
       ],
       "size": [
         523.5390991210937,
-        275
+        305
       ],
       "flags": {},
       "order": 11,
@@ -1316,10 +1316,10 @@
           "links": []
         }
       ],
-      "title": "🎚️ [Pinpoint Detailer & Upscale Switches] (Enable Zone 4-0..4-5 / Zone 5 as needed)",
+      "title": "🎚️ [Step A · WHICH Tools] Enable Zone 2-B (I2I) / Zone 4 (Detailers) / Zone 5 (Upscale)",
       "properties": {
         "matchColors": "",
-        "matchTitle": "Zone 4-|Zone 5",
+        "matchTitle": "Zone 2-B|Zone 4-|Zone 5",
         "showNav": true,
         "showAllGraphs": true,
         "sort": "position",
@@ -4100,21 +4100,21 @@
       "type": "Note",
       "pos": [
         1540,
-        -340
+        -390
       ],
       "size": [
         540,
-        220
+        270
       ],
       "flags": {},
       "order": 15,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "👑 [Zone 3 Quick Recipes] How to Use the 4-Stage Preview & Polish Switch",
+      "title": "👑 [Zone 3 Guide] Step A (WHICH) vs. Step B (WHEN)",
       "properties": {},
       "widgets_values": [
-        "4-Stage Preview & Polish Master Switch Quick Recipes:\n\n• Step 1 [Fast Preview]: Set switch to '1: [Fast Preview] Draft Roll' and queue repeatedly.\n  Generates fast Stage 1 previews in RAM and blocks downstream detailers & saving.\n• Step 2 [Keep As-Is]: Love the preview? Switch to '2: [Instant Save]' and queue once.\n  0s skips Stage 1 and detailers — saves your cached preview immediately!\n• Step 3 [Pinpoint Polish]: Need better eyes/hands/face? Enable ONLY the Zone 4-1..4-5\n  or Zone 5 groups you want in the Fast Groups Bypasser, switch to '3: [Polish & Save]', and queue.\n• Step 4 [External Photo]: Load any image in Zone 2 LoadImage, switch to '4: [External Image]', and queue."
+        "HOW THE TWO SWITCHES WORK TOGETHER (WHICH vs. WHEN):\n• Step A [Tool Switches] = WHICH tools to equip (Zone 2-B External Image, Zone 4 Detailers, Zone 5 Upscale).\n• Step B [4-Stage Switch] = WHEN to run them (roll fast drafts first, then save or polish only winners).\n\n1: [Fast Preview] Draft Roll -> Runs Stage 1 only, caches draft in RAM, skips detailers & disk save.\n2: [Instant Save] -> 0.00s skips sampling & detailers; saves the RAM-cached draft directly.\n3: [Polish & Save] -> Equip desired Zone 4 / Zone 5 tools in Step A, then Queue (0.00s skips Stage 1).\n4: [External Image] -> Enable Zone 2-B in Step A, load an image, equip Zone 4 / Zone 5 tools, then Queue."
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -5156,6 +5156,19 @@
         430
       ],
       "color": "#1e293b",
+      "flags": {}
+    },
+    {
+      "id": 13,
+      "title": "🖼️ [Zone 2-B] External Image (I2I / Inpaint / Mode 4)",
+      "bounding": [
+        946,
+        644,
+        488,
+        547
+      ],
+      "color": "#3f586b",
+      "font_size": 20,
       "flags": {}
     }
   ],
