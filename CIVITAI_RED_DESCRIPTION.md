@@ -1,6 +1,6 @@
 # Krea 2 All-in-One Character & Multi-Character Studio Pack (V2 Face Lock + Outfit Transfer + 3D Camera + 4-Stage Fast Preview & Polish)
 
-> **100% Full-Featured English Release** — Works on any **12GB+ VRAM GPU**: run quantized **INT8** Krea 2 models on 12GB cards, or full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+** GPUs. Zero personal paths, zero missing-LoRA errors, and auto `SageAttention` compatibility fallback.
+> **Production-Ready All-in-One Studio** — Works on any **12GB+ VRAM GPU**: run quantized **INT8** Krea 2 models on 12GB cards, or full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+** GPUs. Zero personal paths, zero missing-file errors, and auto `SageAttention` compatibility fallback.
 
 This pack includes **3 complete production workflows** sharing one unified studio architecture:
 
