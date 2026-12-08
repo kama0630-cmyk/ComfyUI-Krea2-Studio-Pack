@@ -724,8 +724,8 @@ class Krea2CharacterFactoryEncode:
             },
         }
 
-    RETURN_TYPES = ("MODEL", "CONDITIONING", "CONDITIONING", "CONDITIONING", "IMAGE", "STRING", "STRING")
-    RETURN_NAMES = ("model_for_gen", "positive", "negative", "detailer_positive", "hero_preview", "assembled_prompt", "save_prefix")
+    RETURN_TYPES = ("MODEL", "CONDITIONING", "CONDITIONING", "CONDITIONING", "IMAGE", "STRING", "STRING", "CONDITIONING")
+    RETURN_NAMES = ("model_for_gen", "positive", "negative", "detailer_positive", "hero_preview", "assembled_prompt", "save_prefix", "clean_positive")
     FUNCTION = "encode"
     CATEGORY = "Krea2/CharacterRef"
     DESCRIPTION = (
@@ -793,7 +793,7 @@ class Krea2CharacterFactoryEncode:
             neg_cond = _encode_plain_text(clip, neg_clean)
             hero_preview = torch.full((1, 64, 64, 3), 0.95, dtype=torch.float32)
             print(f"[Krea2CharacterFactory] {banner} | prefix={save_prefix}", flush=True)
-            return (model, detailer_positive, neg_cond, detailer_positive, hero_preview, f"{banner}\n{final_prompt}", save_prefix)
+            return (model, detailer_positive, neg_cond, detailer_positive, hero_preview, f"{banner}\n{final_prompt}", save_prefix, detailer_positive)
 
         id_edit = _get_rednode_node("Krea2IdentityEdit")
         hero1, h1_key, hero1_base = (
@@ -824,7 +824,7 @@ class Krea2CharacterFactoryEncode:
         cached_cond = _COND_CACHE.get(cond_key)
         if cached_cond is not None:
             _COND_CACHE.move_to_end(cond_key)
-            positive, negative, detailer_positive, hero_preview, banner_tag = cached_cond
+            positive, negative, detailer_positive, clean_positive, hero_preview, banner_tag = cached_cond
             if has_face and not has_outfit:
                 model_for_gen = _apply_lora_cached(model, _LORA_IDENTITY_V2, float(identity_lora_strength))
             elif not has_face and has_outfit:
@@ -835,12 +835,13 @@ class Krea2CharacterFactoryEncode:
                 model_for_gen = _apply_lora_cached(model, _LORA_IDENTITY_V2, min(float(identity_lora_strength), 0.65))
                 model_for_gen = _apply_lora_cached(model_for_gen, _LORA_OUTFIT, min(float(outfit_lora_strength), 0.65))
             print(f"[Krea2CharacterFactory] [Cache Hit 0.00s] {banner_tag} | prefix={save_prefix}", flush=True)
-            return (model_for_gen, positive, negative, detailer_positive, hero_preview, f"[Cache 0.00s] {banner_tag}\n{final_prompt}", save_prefix)
+            return (model_for_gen, positive, negative, detailer_positive, hero_preview, f"[Cache 0.00s] {banner_tag}\n{final_prompt}", save_prefix, clean_positive)
 
         detailer_positive = _encode_detailer_vision_positive(clip, final_prompt, hero1_base, hero2_base)
+        clean_positive = _encode_plain_text(clip, final_prompt)
 
-        def _store_cond_cache(pos, neg, det_pos, preview, tag):
-            _COND_CACHE[cond_key] = (pos, neg, det_pos, preview, tag)
+        def _store_cond_cache(pos, neg, det_pos, cln_pos, preview, tag):
+            _COND_CACHE[cond_key] = (pos, neg, det_pos, cln_pos, preview, tag)
             _COND_CACHE.move_to_end(cond_key)
             while len(_COND_CACHE) > _COND_CACHE_MAX:
                 _COND_CACHE.popitem(last=False)
@@ -884,9 +885,9 @@ class Krea2CharacterFactoryEncode:
             negative = _encode_neg_fast(hero1, hero2)
             hero_preview = _concat_preview_side_by_side(hero1_base, hero2_base) if hero2_base is not None else hero1_base
             banner = f"[Mode 2: Identity Edit V2 Face Lock | LoRA={identity_lora_strength:.2f} | place={v2_pos} | boost={face_lock_boost:.1f}]"
-            _store_cond_cache(positive, negative, detailer_positive, hero_preview, banner)
+            _store_cond_cache(positive, negative, detailer_positive, clean_positive, hero_preview, banner)
             print(f"[Krea2CharacterFactory] {banner} | prefix={save_prefix}", flush=True)
-            return (model_for_gen, positive, negative, detailer_positive, hero_preview, f"{banner}\n{final_prompt}", save_prefix)
+            return (model_for_gen, positive, negative, detailer_positive, hero_preview, f"{banner}\n{final_prompt}", save_prefix, clean_positive)
 
         # Mode 3: Outfit Photo Transfer only (no face_ref_1)
         if not has_face and has_outfit:
@@ -906,9 +907,9 @@ class Krea2CharacterFactoryEncode:
             )
             negative = _encode_neg_fast(garment, None, "aligned (trained)", "aligned (trained)")
             banner = f"[Mode 3: AliveAi Direct Outfit Transfer | Outfit LoRA={outfit_lora_strength:.2f}]"
-            _store_cond_cache(positive, negative, detailer_positive, garment, banner)
+            _store_cond_cache(positive, negative, detailer_positive, clean_positive, garment, banner)
             print(f"[Krea2CharacterFactory] {banner} | prefix={save_prefix}", flush=True)
-            return (model_for_gen, positive, negative, detailer_positive, garment, f"{banner}\n{final_prompt}", save_prefix)
+            return (model_for_gen, positive, negative, detailer_positive, garment, f"{banner}\n{final_prompt}", save_prefix, clean_positive)
 
         # Mode 4: Hybrid Face Lock + Outfit Photo Transfer
         hero_preview = _concat_preview_side_by_side(hero1_base, garment)
@@ -947,9 +948,9 @@ class Krea2CharacterFactoryEncode:
             )
             negative = _encode_neg_fast(hero1, hero2)
             banner = f"[Mode 4A: V2 Face Lock + RedNode Moodboard Outfit | Identity LoRA={identity_lora_strength:.2f}]"
-            _store_cond_cache(positive, negative, detailer_positive, hero_preview, banner)
+            _store_cond_cache(positive, negative, detailer_positive, clean_positive, hero_preview, banner)
             print(f"[Krea2CharacterFactory] {banner} | prefix={save_prefix}", flush=True)
-            return (model_for_gen, positive, negative, detailer_positive, hero_preview, f"{banner}\n{final_prompt}", save_prefix)
+            return (model_for_gen, positive, negative, detailer_positive, hero_preview, f"{banner}\n{final_prompt}", save_prefix, clean_positive)
 
         # Mode 4B: Safe Dual LoRA (Identity V2 + AliveAi Outfit Transfer capped at 0.65)
         id_s = min(float(identity_lora_strength), 0.65)
@@ -975,9 +976,9 @@ class Krea2CharacterFactoryEncode:
         )
         negative = _encode_neg_fast(garment, hero1, v2_pos, "aligned (trained)", iso=True)
         banner = f"[Mode 4B: V2 Face({id_s:.2f}) + AliveAi Outfit({out_s:.2f}) Dual Transfer | isolate_refs=True]"
-        _store_cond_cache(positive, negative, detailer_positive, hero_preview, banner)
+        _store_cond_cache(positive, negative, detailer_positive, clean_positive, hero_preview, banner)
         print(f"[Krea2CharacterFactory] {banner} | prefix={save_prefix}", flush=True)
-        return (model_for_gen, positive, negative, detailer_positive, hero_preview, f"{banner}\n{final_prompt}", save_prefix)
+        return (model_for_gen, positive, negative, detailer_positive, hero_preview, f"{banner}\n{final_prompt}", save_prefix, clean_positive)
 
 
 class Krea2CharacterSaveName:

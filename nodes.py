@@ -722,6 +722,11 @@ def _prepare_headless_garment(image: torch.Tensor, bg_val: float = 0.97) -> torc
     return cleaned
 
 
+def _encode_plain_text(clip, text: str):
+    tokens = clip.tokenize(text or "", llama_template=KREA2_TEMPLATE)
+    return clip.encode_from_tokens_scheduled(tokens)
+
+
 def _encode_multi_detailer_positive(
     clip,
     detail_prompt: str,
@@ -857,8 +862,8 @@ class Krea2MultiCharacterReferenceEncode:
             },
         }
 
-    RETURN_TYPES = ("CONDITIONING", "STRING", "MODEL", "CONDITIONING")
-    RETURN_NAMES = ("conditioning", "assembled_prompt", "model_for_gen", "detailer_positive")
+    RETURN_TYPES = ("CONDITIONING", "STRING", "MODEL", "CONDITIONING", "CONDITIONING")
+    RETURN_NAMES = ("conditioning", "assembled_prompt", "model_for_gen", "detailer_positive", "clean_positive")
     FUNCTION = "encode"
     CATEGORY = "Krea2/CharacterRef"
     DESCRIPTION = (
@@ -1204,7 +1209,8 @@ class Krea2MultiCharacterReferenceEncode:
                 flush=True,
             )
             debug_text = f"{mode_tag}\n\n{v2_prompt}"
-            return (cond, debug_text, model_for_gen, detailer_positive)
+            clean_positive = _encode_plain_text(clip, detail_prompt_text)
+            return (cond, debug_text, model_for_gen, detailer_positive, clean_positive)
 
         # PATH B: Qwen3-VL Multi-Slot Fallback (3-4 chars, forced Qwen3-VL, or calls without model/vae)
         pads = "<|vision_start|><|image_pad|><|vision_end|>"
@@ -1408,10 +1414,12 @@ class Krea2MultiCharacterReferenceEncode:
             raise _fp8_vision_error(exc)
 
         hero_bases = [e["hero_base"] for e in active_entries]
+        clean_prompt_text = f"{translated_action}.{style_clause}".strip()
+        clean_positive = _encode_plain_text(clip, clean_prompt_text)
         detailer_positive = (
-            _encode_multi_detailer_positive(clip, f"{translated_action}.{style_clause}".strip(), hero_bases, style_tier)
+            _encode_multi_detailer_positive(clip, clean_prompt_text, hero_bases, style_tier)
             if hero_bases
-            else cond
+            else clean_positive
         )
         debug_text = f"system:\n{system_text}\n\nuser:\n{user_text}"
-        return (cond, debug_text, model, detailer_positive)
+        return (cond, debug_text, model, detailer_positive, clean_positive)

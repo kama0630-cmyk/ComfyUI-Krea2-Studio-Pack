@@ -1,3 +1,14 @@
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+.ruff_cache/
+node.zip
+build/
+dist/
+*.egg-info/
 .DS_Store
+Thumbs.db
+*.bak
+*.part

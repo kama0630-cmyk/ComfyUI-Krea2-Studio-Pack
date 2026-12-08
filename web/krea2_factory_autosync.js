@@ -33,12 +33,16 @@ const FRAMING_TO_RESOLUTION = {
   },
 };
 
+function isResolutionNode(node) {
+  return node?.type === "Krea2StudioResolutionSelector" || node?.type === "ZImageResolutionSelector";
+}
+
 function syncResolutionNodes(framingValue) {
   const target = FRAMING_TO_RESOLUTION[framingValue];
   if (!target || !app.graph?._nodes) return;
 
   for (const node of app.graph._nodes) {
-    if (node.type !== "ZImageResolutionSelector" || !node.widgets) continue;
+    if (!isResolutionNode(node) || !node.widgets) continue;
     const presetW = node.widgets.find((w) => w.name === "preset");
     const cw = node.widgets.find((w) => w.name === "custom_width");
     const ch = node.widgets.find((w) => w.name === "custom_height");
@@ -47,7 +51,7 @@ function syncResolutionNodes(framingValue) {
       if (!Array.isArray(choices) || choices.includes(target.preset)) {
         presetW.value = target.preset;
       } else {
-        presetW.value = choices.find((c) => c.includes("Custom")) || presetW.value;
+        presetW.value = choices.find((c) => String(c).includes("Custom")) || presetW.value;
       }
       if (typeof presetW.callback === "function") {
         presetW.callback(presetW.value, app.canvas, node);
