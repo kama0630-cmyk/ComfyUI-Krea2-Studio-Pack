@@ -1,6 +1,6 @@
 # Krea 2 All-in-One Character & Multi-Character Studio Pack (v2.0 — LED Cockpit, SeedVR2 2K & Clean 4-Zone Bus)
 
-> **v2.0 Major Release** — Works on any **12GB+ VRAM GPU**: run quantized **INT8** Krea 2 models on 12GB cards, or full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+** GPUs. Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**. Zero personal paths, zero missing-file errors (`Zone 4–5` & casting slots start bypassed by default), 11-loader 1-click auto-download, and automatic `SageAttention` fallback.
+> **v2.0 Major Release** — Model-agnostic studio rig supporting quantized **INT8** and full-precision **BF16 / FP16** Krea 2 checkpoints. Zero personal paths, zero missing-file errors (`Zone 4–5` & casting slots start bypassed by default), 11-loader 1-click auto-download, and automatic `SageAttention` fallback.
 
 This pack includes **3 complete `v2.0` production workflows** sharing one unified LED Cockpit & SeedVR2 architecture:
 

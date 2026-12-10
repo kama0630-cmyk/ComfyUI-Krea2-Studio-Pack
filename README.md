@@ -4,7 +4,7 @@
 ![Character Factory Studio](assets/banner_character_factory.png)
 ![Krea 2 Pro Studio](assets/banner_pro_studio.png)
 
-All-in-one ComfyUI custom nodes and production-ready workflows for **Krea 2 (12B DiT + Qwen3-VL-4B)**, compatible with any **12GB+ VRAM GPU** (quantized **INT8** models on 12GB cards, or full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+** GPUs).
+All-in-one ComfyUI custom nodes and production-ready workflows for **Krea 2 (12B DiT + Qwen3-VL-4B)**, supporting both quantized **INT8** models and full-precision **BF16 / FP16** checkpoints out of the box.
 
 **What's New in v2.0:**
 - **1-Click LED Cockpit UI (`web/krea2_studio_cockpit.js`)**: Visual 4-mode LED buttons, 8-card Aspect Ratio Picker with live W×H preview & swap, 3-mode T2I/I2I/Inpaint selector, and wheel-scrollable top guides.
@@ -82,7 +82,7 @@ Restart ComfyUI completely after installing.
 
 ## 2. Models & 1-Click Auto-Download (`download_optional_models.py`)
 
-> **Hardware Scaling:** Works on any **12GB+ VRAM GPU**. Run quantized **INT8** Krea 2 checkpoints on 12GB cards, or load full-precision **BF16 / FP16** checkpoints on **16GB / 24GB / 32GB+ GPUs**.  
+> **Model Flexibility:** Supports both quantized **INT8** Krea 2 checkpoints and full-precision **BF16 / FP16** checkpoints seamlessly.  
 > **Text Encoder Note:** Do **not** use an FP8 Qwen3-VL text encoder for image-reference workflows — ComfyUI's vision tower raises a `Float8` error on FP8 CLIP. Use **INT8 ConvRot** or **BF16 / FP16** `qwen3vl_4b` with `CLIPLoader` type set to **`krea2`**.
 
 All 11 loaders in the `v2.0` workflows embed `properties.models` for 1-click download inside ComfyUI, or run the interactive/CLI downloader:
