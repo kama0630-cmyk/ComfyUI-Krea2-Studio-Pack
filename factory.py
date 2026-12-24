@@ -138,9 +138,6 @@ def _build_save_prefix(name: str, folder_label: str = "Draft Characters (Krea2_D
 
 
 def _resolve_rmbg_model_path() -> str | None:
-    env_path = os.getenv("KREA2_RMBG_MODEL_PATH", "").strip()
-    if env_path and os.path.isfile(env_path):
-        return env_path
     models_dir = getattr(folder_paths, "models_dir", "")
     candidates = []
     if models_dir:
